@@ -1,8 +1,22 @@
 # AROS AgentUI
 
-Native agentic and generative user interface infrastructure for AROS.
+Research laboratory for agentic and generative user interaction in AROS Sapience.
 
-**Status (2026-12-16): research and conceptual planning only.** A2UI is the normative design reference for the native generative UI infrastructure; AG-UI client-side interaction is complementary. No implementation, toolkit selection, shared core, ABI, language or dependency is approved.
+**Status (2026-12-16): research laboratory only; no production implementation mandate.** A2UI is the normative design reference for the native generative UI infrastructure; AG-UI client-side interaction is complementary. No implementation, toolkit selection, shared core, ABI, language or dependency is approved.
+
+## Mission: research laboratory, not an implementation project
+
+Owner direction (2026-12-16): AROS AgentUI exists to answer open questions about agentic and generative user interaction for AROS Sapience. Its primary deliverables are research findings, comparative evidence, reproducible experiments and architectural recommendations, not production code, a library, a framework or a particular application. Experimental code is a means of investigation, not a commitment to product development.
+
+AG-UI is the established interaction contract for the Agents Express integration scenario. Its endpoint can serve multiple compatible consumers; the laboratory investigates what should come next without reopening the existing Agents Express or full agents.library roadmaps. Do not assume that one visual experience, toolkit, renderer or application must serve every use case.
+
+Investigate distinct and potentially complementary interaction paradigms: delegated work and task supervision (OpenFuse), proactive interaction (OpenDuet), persistent personal agents (OpenDots), adaptive visual presentation (OpenIntelligentUI), and shared application infrastructure (OpenBot). Compare these with CopilotKit itself to distinguish reusable frontend mechanisms from application-specific experience, backend behavior and dependencies. Treat project descriptions and architectural correspondences as hypotheses until verified against pinned source and runnable examples. References: [OpenBot](https://github.com/CopilotKit/OpenBot), [CopilotKit](https://github.com/CopilotKit/CopilotKit), [OpenFuse](https://github.com/CopilotKit/openfuse), [OpenDuet](https://github.com/CopilotKit/OpenDuet), [OpenIntelligentUI](https://github.com/CopilotKit/OpenIntelligentUI).
+
+Research dimensions include user experience, common and specialized responsibilities, protocol composition (AG-UI, A2UI, MCP Apps), reuse, native and Web rendering, integration, security and resource costs. First observe existing experiences in their supported environments; then investigate compatibility with the AROS AG-UI endpoint and candidate renderers as available. Compare independent experiments without forcing a shared graphical abstraction or a single user experience.
+
+Research outputs should record sources and versions, observed versus inferred behavior, reproducible fixtures, screenshots or recordings where useful, dependencies, limitations, negative results, unresolved questions and evidence-based alternatives. Recommendations may include reuse without a new AgentUI library, multiple complementary solutions, selective native development, or deferring a capability. A successful proof of concept does not authorize production implementation.
+
+Success is measured by the quality of answers and reduction of architectural uncertainty, not by code volume or implementation milestones. All subsequent candidate architectures, experimental sequences and research agenda entries in this README are investigative, not delivery commitments. Any future implementation roadmap, dependency selection or change to another Sapience project's roadmap requires a separate owner decision.
 
 ## Scope
 
