@@ -19,6 +19,14 @@ Evaluate Zune and Feelin independently. Feelin's historical XML-based compositio
 
 Only consider sharing protocol parsing, validation, data models or event machinery after evaluating both toolkits. Do not impose a common graphical abstraction, equivalent capabilities or identical catalogs. Preserve each toolkit's flexibility ahead of code reuse. Feelin recovery could be a separate project; no commitment is made.
 
+## Feelin-derived modern toolkit (additional research hypothesis)
+
+In addition to a Zune-based A2UI renderer and restoration of Feelin with an A2UI adapter, investigate a more substantial modernization of Feelin as a general-purpose native GUI toolkit for conventional, declarative and generative applications. Reuse its historical object/class, layout, styling and notification mechanisms where technically justified, rather than requiring preservation of the original architecture.
+
+A JSON-first declarative representation could replace XML as the primary application/component description format, with optional XML compatibility evaluated separately. JSON syntax alone does not provide A2UI semantics: investigate stable component identity, incremental tree mutations, reactive data binding, event dispatch, state/focus preservation, dynamic layout and bounded object lifecycle. Native A2UI support could be a first-class design capability without making the toolkit dependent on agents or limiting general-purpose GUI development. Evaluate whether a general-purpose JSON representation and A2UI messages should remain distinct.
+
+Compare restoration, modernization and Zune-based approaches independently. Source recovery, license compatibility, actual reuse feasibility, migration cost and native qualification remain unresolved. No new toolkit name, fork, repository, format migration or implementation is approved; XML compatibility is optional research, not a requirement. Preserve toolkit flexibility ahead of shared abstractions.
+
 ## Research agenda (not an implementation roadmap)
 
 1. Inventory A2UI and AG-UI specifications, existing SDKs/renderers and licenses. Investigate AGenUI (https://github.com/AGenUI/AGenUI), CopilotKit, OpenBot and community C++ SDKs as references, not selected dependencies. Assess portability, layout dependencies, threading, memory and native build costs.
