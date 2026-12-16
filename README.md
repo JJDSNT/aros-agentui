@@ -1,0 +1,41 @@
+# AROS AgentUI
+
+Native agentic and generative user interface infrastructure for AROS.
+
+**Status (2026-12-16): research and conceptual planning only.** A2UI is the primary research interest; AG-UI client-side interaction is complementary. No implementation, toolkit selection, shared core, ABI, language or dependency is approved.
+
+## Scope
+
+- Native generative interfaces: declarative composition, incremental updates, data binding, events and extensible component catalogs.
+- Native agent interaction: conversations, input, streaming output, status, progress, tools, approvals, sessions and context; investigate reusable individual classes and optional composite widgets rather than requiring a chat application.
+- Embedded assistance in existing applications and standalone generated surfaces, including specialized native components (e.g. node graphs, audio meters and MIDI controls).
+- Local agent integration and remote AG-UI clients; neither transport nor agent execution belongs inherently to the renderer.
+
+## Research principles
+
+Follow open standards first. [A2UI](https://a2ui.org/) describes generative UI composition; [AG-UI](https://docs.ag-ui.com/) provides agent/frontend interaction events. They are complementary, not interchangeable. Pin specifications before qualification.
+
+Evaluate Zune and Feelin independently. Feelin's historical XML-based composition, class extensibility and CSS styling motivate investigation of potentially greater dynamic flexibility; comparative superiority is not established. A historical AROS port has been reported, but its source recovery, presence in Contrib Git history, licensing and modern build compatibility remain open. See [Feelin](https://www.feelin.fr/).
+
+Only consider sharing protocol parsing, validation, data models or event machinery after evaluating both toolkits. Do not impose a common graphical abstraction, equivalent capabilities or identical catalogs. Preserve each toolkit's flexibility ahead of code reuse. Feelin recovery could be a separate project; no commitment is made.
+
+## Research agenda (not an implementation roadmap)
+
+1. Inventory A2UI and AG-UI specifications, existing SDKs/renderers and licenses. Investigate AGenUI (https://github.com/AGenUI/AGenUI), CopilotKit, OpenBot and community C++ SDKs as references, not selected dependencies. Assess portability, layout dependencies, threading, memory and native build costs.
+2. Audit Zune dynamic object creation, removal, reparenting, layout, notifications, focus and lifecycle. Recover Feelin sources and historical documentation independently; compare original and AROS port revisions.
+3. Design comparable bounded experiments: create/update/delete surfaces, change component trees and bound data, preserve focus and state, handle input and events, and measure cleanup and resource bounds. Distinguish protocol conformance from toolkit limitations.
+4. Explore native component catalogs and adapters, including agentic and specialized classes. Allow different capabilities per toolkit. Explore AG-UI components embedding A2UI surfaces and authorized A2UI components exposing agent interaction.
+5. Evaluate local native agents.library and remote AG-UI integration. Keep sessions, transport and execution authority distinct from presentation.
+6. Compare findings before proposing packaging, reuse, architecture or an implementation roadmap.
+
+## Security and lifecycle questions
+
+Use explicitly registered components and typed properties/actions; do not expose arbitrary native methods, pointers or executable code through declarative messages. Validate messages, references and resource limits. Investigate recursive composition limits, session correlation, stale events, cancellation, disconnect and teardown. The application/runtime owns authorization; a rendered approval or tool request is not itself authority.
+
+## Relationship to Sapience
+
+[aros-agents](https://github.com/JJDSNT/aros-agents) owns native agent execution and the existing Agents Express SE1–SE2 delivery, including its AG-UI adapter and qualification client. AgentUI is a separate research space for native graphical interaction and generative presentation, primarily relevant to future SE3. It is not a prerequisite for SE2 and does not transfer existing delivery ownership.
+
+[Agents Express roadmap](https://github.com/JJDSNT/aros-agents/blob/main/docs/express-roadmap.md) · [Sapience master roadmap](https://github.com/JJDSNT/aros-sapience/blob/main/docs/express-roadmap.md)
+
+No implementation or new dependency is authorized by this document. Research candidates and proposed experiments are subject to owner review. No project license has been selected yet.
