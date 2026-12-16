@@ -2,7 +2,7 @@
 
 Native agentic and generative user interface infrastructure for AROS.
 
-**Status (2026-12-16): research and conceptual planning only.** A2UI is the primary research interest; AG-UI client-side interaction is complementary. No implementation, toolkit selection, shared core, ABI, language or dependency is approved.
+**Status (2026-12-16): research and conceptual planning only.** A2UI is the normative design reference for the native generative UI infrastructure; AG-UI client-side interaction is complementary. No implementation, toolkit selection, shared core, ABI, language or dependency is approved.
 
 ## Scope
 
@@ -13,24 +13,26 @@ Native agentic and generative user interface infrastructure for AROS.
 
 ## Research principles
 
-Follow open standards first. [A2UI](https://a2ui.org/) describes generative UI composition; [AG-UI](https://docs.ag-ui.com/) provides agent/frontend interaction events. They are complementary, not interchangeable. Pin specifications before qualification.
+Follow open standards first. [A2UI](https://a2ui.org/) describes generative UI composition; [AG-UI](https://docs.ag-ui.com/) provides agent/frontend interaction events. They are complementary, not interchangeable. Pin the applicable A2UI specification and define its conformance profile before implementation. A2UI requirements drive architecture and acceptance; historical toolkit behavior does not override them.
 
 Evaluate Zune and Feelin independently. Feelin's historical XML-based composition, class extensibility and CSS styling motivate investigation of potentially greater dynamic flexibility; comparative superiority is not established. A historical AROS port has been reported, but its source recovery, presence in Contrib Git history, licensing and modern build compatibility remain open. See [Feelin](https://www.feelin.fr/).
 
-Only consider sharing protocol parsing, validation, data models or event machinery after evaluating both toolkits. Do not impose a common graphical abstraction, equivalent capabilities or identical catalogs. Preserve each toolkit's flexibility ahead of code reuse. Feelin recovery could be a separate project; no commitment is made.
+Only consider sharing protocol parsing, validation, data models or event machinery after evaluating both toolkits. Do not impose a common graphical abstraction, equivalent capabilities or identical catalogs. Preserve each toolkit's flexibility ahead of code reuse, subject to A2UI requirements. Feelin recovery could be a separate project; no commitment is made.
 
-## Feelin-derived modern toolkit (additional research hypothesis)
+## A2UI-first native infrastructure: Feelin as a technology reference
 
-In addition to a Zune-based A2UI renderer and restoration of Feelin with an A2UI adapter, investigate a more substantial modernization of Feelin as a general-purpose native GUI toolkit for conventional, declarative and generative applications. Reuse its historical object/class, layout, styling and notification mechanisms where technically justified, rather than requiring preservation of the original architecture.
+Owner direction (2026-12-16): build toward native A2UI infrastructure, not a historical Feelin revival to which A2UI is subsequently adapted. A2UI is the normative reference; Feelin is a candidate technology reference and source of reusable mechanisms. The choice of Feelin-derived code, Zune or other implementation techniques remains evidence-driven.
 
-A JSON-first declarative representation could replace XML as the primary application/component description format, with optional XML compatibility evaluated separately. JSON syntax alone does not provide A2UI semantics: investigate stable component identity, incremental tree mutations, reactive data binding, event dispatch, state/focus preservation, dynamic layout and bounded object lifecycle. Native A2UI support could be a first-class design capability without making the toolkit dependent on agents or limiting general-purpose GUI development. Evaluate whether a general-purpose JSON representation and A2UI messages should remain distinct.
+Derive component and surface identity, data models, incremental composition, bindings, actions, events, catalog semantics and lifecycle requirements from the pinned A2UI specification. Audit Feelin's object/class system, layout, rendering, styling, notifications and memory management against those requirements. Reuse, modify, replace or discard mechanisms as appropriate, subject to licensing and native qualification. Historical architecture, APIs, XML compatibility and application compatibility are not requirements. Do not constrain A2UI semantics to accommodate legacy mechanisms.
 
-Compare restoration, modernization and Zune-based approaches independently. Source recovery, license compatibility, actual reuse feasibility, migration cost and native qualification remain unresolved. No new toolkit name, fork, repository, format migration or implementation is approved; XML compatibility is optional research, not a requirement. Preserve toolkit flexibility ahead of shared abstractions.
+A JSON-first implementation should follow the A2UI wire representation and semantics. A separate general-purpose JSON application format, XML compatibility or broader GUI toolkit functionality may be investigated only as optional extensions, not prerequisites or drivers of the A2UI architecture. JSON syntax alone does not establish conformance.
+
+Compare Zune-based rendering and Feelin-derived or other native implementations against the same A2UI requirements, without assuming equivalent capabilities or requiring shared graphical abstractions. Validate protocol behavior, native rendering, dynamic updates, state/focus preservation, resource bounds and security. No fork, toolkit selection, dependency or implementation is authorized by this direction.
 
 ## Research agenda (not an implementation roadmap)
 
 1. Inventory A2UI and AG-UI specifications, existing SDKs/renderers and licenses. Investigate AGenUI (https://github.com/AGenUI/AGenUI), CopilotKit, OpenBot and community C++ SDKs as references, not selected dependencies. Assess portability, layout dependencies, threading, memory and native build costs.
-2. Audit Zune dynamic object creation, removal, reparenting, layout, notifications, focus and lifecycle. Recover Feelin sources and historical documentation independently; compare original and AROS port revisions.
+2. Derive a requirements and conformance matrix from the pinned A2UI specification. Audit Zune and Feelin independently against it, including dynamic object creation, removal, reparenting, layout, notifications, focus and lifecycle. Inspect historical source distributions and compare original and AROS port revisions where available.
 3. Design comparable bounded experiments: create/update/delete surfaces, change component trees and bound data, preserve focus and state, handle input and events, and measure cleanup and resource bounds. Distinguish protocol conformance from toolkit limitations.
 4. Explore native component catalogs and adapters, including agentic and specialized classes. Allow different capabilities per toolkit. Explore AG-UI components embedding A2UI surfaces and authorized A2UI components exposing agent interaction.
 5. Evaluate local native agents.library and remote AG-UI integration. Keep sessions, transport and execution authority distinct from presentation.
