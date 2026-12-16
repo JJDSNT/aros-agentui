@@ -29,6 +29,22 @@ A JSON-first implementation should follow the A2UI wire representation and seman
 
 Compare Zune-based rendering and Feelin-derived or other native implementations against the same A2UI requirements, without assuming equivalent capabilities or requiring shared graphical abstractions. Validate protocol behavior, native rendering, dynamic updates, state/focus preservation, resource bounds and security. No fork, toolkit selection, dependency or implementation is authorized by this direction.
 
+## Web-based rendering candidates (Chromium / CEF / Electron)
+
+Owner observation (2026-12-16): existing Chromium work on AROS may provide an alternative to building or modernizing a native renderer. Investigate reuse before considering any additional engine port.
+
+References:
+- [terminills/chromium-aros-patches](https://github.com/terminills/chromium-aros-patches): Chromium 124, CEF and V8 patch queue.
+- [terminills/aros-web](https://github.com/terminills/aros-web): AROS library integration for V8, Node.js, libuv, CEF and Electron.
+- [pomaros/chromium-aarch64](https://github.com/pomaros/chromium-aarch64): downstream ARM64 integration.
+- [AROSWorld ABIv1 Ports](https://www.arosworld.org/infusions/forum/viewthread.php?thread_id=1781): author reports embedded CEF and an early Chromium memory requirement of 6 GB (August 2026); this is not a measured AgentUI baseline.
+
+Evaluate CEF as an embedded HTML/CSS/JavaScript surface inside a native application, and Electron as a standalone Web-based application option. Existing JavaScript/TypeScript A2UI renderers and AG-UI clients may be reusable. Keep Zune and Feelin-derived rendering as independent candidates; native and Web-based approaches may coexist if justified by evidence.
+
+Before committing to a dependency, establish source/build and binary availability, target ABI/architecture, embedding API, event loop and lifecycle, input/focus, resizing, graphics integration, memory/startup costs, licensing, security updates and compatibility with the pinned A2UI renderer. Test local bundled content, typed action bridges, surface isolation and rejection of arbitrary script/native execution from agent messages. Do not grant Node.js or native bridge privileges to generated content. Compare actual resource costs with native alternatives.
+
+The existence of public port repositories and author reports does not establish a released, stable or qualified embedded runtime. No new Chromium port, dependency or architecture is approved.
+
 ## Experience-first proof of concept (initial priority)
 
 Owner direction (2026-12-16): before selecting a toolkit or committing to implementation architecture, demonstrate the intended user experience. The first proof of concept should establish what native agentic and generative interaction is meant to deliver, not merely demonstrate a JSON parser or widget creation.
@@ -50,6 +66,7 @@ These are proposed experience targets, not existing protocol implementations or 
 | POC-01 | Use an existing functional A2UI reference implementation outside AROS to demonstrate the target experience, preferably with an AG-UI interaction context where supported. Establish reproducible messages, user actions, expected state and visual evidence. |
 | POC-02 | Investigate an equivalent native Zune experience against the same scenarios and protocol fixtures. |
 | POC-03 | Investigate an equivalent native experience using selectively reused or adapted Feelin mechanisms, subject to source/license/build feasibility. |
+| POC-Web | If an existing AROS CEF/Electron runtime is usable, reproduce the same reference scenarios with a Web renderer; evaluate embedded CEF and standalone Electron separately. Investigate availability early, without blocking POC-01 or committing to a new engine port. |
 | Review | Compare protocol fidelity, dynamic flexibility, visual and interaction results, lifecycle, resource costs and implementation complexity before choosing architecture. |
 
 POC-01 is the first proposed practical activity. Later experiments are conditional on feasibility and owner review; do not require a full Feelin port or production renderer merely to demonstrate a scenario. Distinguish scripted simulations from real protocol execution and native qualification. Record reference versions, fixtures, screenshots or recordings, expected/observed behavior, limitations and negative results. Include rejected unauthorized actions and surface isolation in the interaction tests. No toolkit, shared core, transport, dependency or production implementation is selected by this plan.
@@ -57,7 +74,7 @@ POC-01 is the first proposed practical activity. Later experiments are condition
 ## Research agenda (not an implementation roadmap)
 
 1. Support POC-01 with an inventory of A2UI and AG-UI specifications, existing SDKs/renderers and licenses. Investigate AGenUI (https://github.com/AGenUI/AGenUI), CopilotKit, OpenBot and community C++ SDKs as references, not selected dependencies. Assess portability, layout dependencies, threading, memory and native build costs.
-2. Derive a requirements and conformance matrix from the pinned A2UI specification. Audit Zune and Feelin independently against it, including dynamic object creation, removal, reparenting, layout, notifications, focus and lifecycle. Inspect historical source distributions and compare original and AROS port revisions where available.
+2. Derive a requirements and conformance matrix from the pinned A2UI specification. Audit Zune, Feelin and available Web rendering candidates independently against it, including dynamic object creation, removal, reparenting, layout, notifications, focus and lifecycle. Inspect historical source distributions and compare original and AROS port revisions where available.
 3. Design comparable bounded experiments: create/update/delete surfaces, change component trees and bound data, preserve focus and state, handle input and events, and measure cleanup and resource bounds. Distinguish protocol conformance from toolkit limitations.
 4. Explore native component catalogs and adapters, including agentic and specialized classes. Allow different capabilities per toolkit. Explore AG-UI components embedding A2UI surfaces and authorized A2UI components exposing agent interaction.
 5. Evaluate local native agents.library and remote AG-UI integration. Keep sessions, transport and execution authority distinct from presentation.
