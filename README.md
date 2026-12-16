@@ -29,9 +29,34 @@ A JSON-first implementation should follow the A2UI wire representation and seman
 
 Compare Zune-based rendering and Feelin-derived or other native implementations against the same A2UI requirements, without assuming equivalent capabilities or requiring shared graphical abstractions. Validate protocol behavior, native rendering, dynamic updates, state/focus preservation, resource bounds and security. No fork, toolkit selection, dependency or implementation is authorized by this direction.
 
+## Experience-first proof of concept (initial priority)
+
+Owner direction (2026-12-16): before selecting a toolkit or committing to implementation architecture, demonstrate the intended user experience. The first proof of concept should establish what native agentic and generative interaction is meant to deliver, not merely demonstrate a JSON parser or widget creation.
+
+AG-UI and A2UI are complementary: AG-UI provides agent/frontend interaction, while A2UI describes generated surfaces and actions. A2UI does not normatively require AG-UI. In the Sapience integration scenario, the application establishes an authorized agent context, surface ownership and permitted catalogs/capabilities. Neither protocol nor rendering a control grants execution authority. Validate actions at the responsible application/runtime boundary.
+
+### Demonstration scenarios
+
+- Conventional agent interaction: a native-style assistant with streamed responses, tool status, session state and scoped human interaction.
+- Generated interactive surface: an agent composes a home automation panel from an authorized catalog, with equipment status, switches and lighting intensity. Demonstrate incremental composition, shared data bindings, user actions and observed state. Use simulated devices first; no real equipment control is required.
+- Specialized composition: an audio workspace containing a node graph, MIDI input, synthesizer, output, gain slider and audio meter. Demonstrate catalog extensibility and interaction with specialized components using simulated data, without requiring a real audio pipeline.
+
+These are proposed experience targets, not existing protocol implementations or mandatory production applications.
+
+### Proposed experimental sequence
+
+| Experiment | Purpose |
+|---|---|
+| POC-01 | Use an existing functional A2UI reference implementation outside AROS to demonstrate the target experience, preferably with an AG-UI interaction context where supported. Establish reproducible messages, user actions, expected state and visual evidence. |
+| POC-02 | Investigate an equivalent native Zune experience against the same scenarios and protocol fixtures. |
+| POC-03 | Investigate an equivalent native experience using selectively reused or adapted Feelin mechanisms, subject to source/license/build feasibility. |
+| Review | Compare protocol fidelity, dynamic flexibility, visual and interaction results, lifecycle, resource costs and implementation complexity before choosing architecture. |
+
+POC-01 is the first proposed practical activity. Later experiments are conditional on feasibility and owner review; do not require a full Feelin port or production renderer merely to demonstrate a scenario. Distinguish scripted simulations from real protocol execution and native qualification. Record reference versions, fixtures, screenshots or recordings, expected/observed behavior, limitations and negative results. Include rejected unauthorized actions and surface isolation in the interaction tests. No toolkit, shared core, transport, dependency or production implementation is selected by this plan.
+
 ## Research agenda (not an implementation roadmap)
 
-1. Inventory A2UI and AG-UI specifications, existing SDKs/renderers and licenses. Investigate AGenUI (https://github.com/AGenUI/AGenUI), CopilotKit, OpenBot and community C++ SDKs as references, not selected dependencies. Assess portability, layout dependencies, threading, memory and native build costs.
+1. Support POC-01 with an inventory of A2UI and AG-UI specifications, existing SDKs/renderers and licenses. Investigate AGenUI (https://github.com/AGenUI/AGenUI), CopilotKit, OpenBot and community C++ SDKs as references, not selected dependencies. Assess portability, layout dependencies, threading, memory and native build costs.
 2. Derive a requirements and conformance matrix from the pinned A2UI specification. Audit Zune and Feelin independently against it, including dynamic object creation, removal, reparenting, layout, notifications, focus and lifecycle. Inspect historical source distributions and compare original and AROS port revisions where available.
 3. Design comparable bounded experiments: create/update/delete surfaces, change component trees and bound data, preserve focus and state, handle input and events, and measure cleanup and resource bounds. Distinguish protocol conformance from toolkit limitations.
 4. Explore native component catalogs and adapters, including agentic and specialized classes. Allow different capabilities per toolkit. Explore AG-UI components embedding A2UI surfaces and authorized A2UI components exposing agent interaction.
