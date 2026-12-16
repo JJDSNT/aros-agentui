@@ -45,6 +45,28 @@ Before committing to a dependency, establish source/build and binary availabilit
 
 The existence of public port repositories and author reports does not establish a released, stable or qualified embedded runtime. No new Chromium port, dependency or architecture is approved.
 
+## Embedded CopilotKit candidate and MCP Apps research
+
+Owner direction (2026-12-16): investigate running the existing CopilotKit frontend inside embedded Chromium/CEF rather than necessarily implementing an equivalent frontend from scratch. Treat CopilotKit as an executable reference for POC-01 and a potential reusable implementation for POC-Web, not an approved dependency.
+
+React executes in the browser's JavaScript engine. A React/TypeScript SPA can be built off-target (e.g. Linux with Vite) and distributed as static assets; React, TypeScript, Vite and Node.js need not be ported or run on AROS for this frontend-only approach. Verify the actual browser API compatibility of the selected CopilotKit release against the available CEF build. Investigate direct AG-UI connectivity (including CopilotKit self-managed agents where supported by the pinned release) to avoid requiring a local Node-based Copilot Runtime. Do not assume all CopilotKit features work without that runtime. The native agents.library adapter or an appropriate transport bridge remains responsible for agent execution and authorization.
+
+References: [CopilotKit source](https://github.com/CopilotKit/CopilotKit), [CopilotKit documentation](https://docs.copilotkit.ai/), [AG-UI](https://docs.ag-ui.com/), [MCP Apps extension](https://github.com/modelcontextprotocol/ext-apps).
+
+Proposed conditional POC-Web increments:
+
+| Experiment | Evidence sought |
+|---|---|
+| WEB-01 | Run an off-target-built minimal React SPA in AROS CEF; verify DOM, CSS, JavaScript, input and cleanup. |
+| WEB-02 | Run pinned CopilotKit frontend components with bundled assets; identify browser and runtime dependencies. |
+| WEB-03 | Connect to the native AG-UI adapter or a suitable bridge; qualify streaming, state, actions, cancellation, disconnect and authorization. |
+| WEB-04 | Reproduce POC-01 A2UI scenarios using existing renderers; compare protocol fidelity and resource costs with native candidates. |
+| WEB-05 | Investigate isolated MCP Apps hosting and bidirectional interaction, independently of A2UI success. |
+
+MCP Apps (SEP-1865) is a complementary research candidate, not an A2UI requirement. Investigate both consuming external MCP Apps on AROS and serving AROS-provided UI resources to compatible external MCP hosts. Proposed responsibility split: mcp.library handles protocol capabilities, tool metadata and UI resources; the application/agent runtime enforces execution authority; AgentUI handles host presentation, lifecycle and isolated UI messaging. Confirm the split with the respective projects before implementation. Evaluate sandboxing, origin/CSP policy, typed message bridges, resource access and user consent; never expose arbitrary native or Node.js privileges to supplied UI content. CEF may therefore have independent value even if a native A2UI renderer is selected.
+
+Measure startup, peak and steady-state memory, responsiveness, graphics integration, teardown, and security behavior. Record versions and negative results. Existing CEF availability, React/CopilotKit compatibility, direct AG-UI connectivity and MCP Apps isolation are unqualified. Preserve POC-01 priority and independent Zune/Feelin candidates. No port, dependency, production architecture or cross-repository implementation milestone is approved by this research entry.
+
 ## Experience-first proof of concept (initial priority)
 
 Owner direction (2026-12-16): before selecting a toolkit or committing to implementation architecture, demonstrate the intended user experience. The first proof of concept should establish what native agentic and generative interaction is meant to deliver, not merely demonstrate a JSON parser or widget creation.
